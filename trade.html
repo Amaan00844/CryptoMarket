@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CryptoMarket — Buy &amp; Sell Crypto + 3D Feedback</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="shortcut icon" href="favicon.svg" />
+  <link rel="apple-touch-icon" href="favicon.svg" />
+  <meta name="theme-color" content="#0066ff" />
+  <meta name="description" content="Buy & sell BTC, ETH, SOL, AVAX, and LINK in 3D real-time on CryptoMarket and share your trader feedback." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="scroll-progress-bar" id="scroll-progress-bar" aria-hidden="true"></div>
+
+  <!-- Sticky Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">
+          <svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <path d="M14 2L25 8.5V19.5L14 26L3 19.5V8.5L14 2Z" stroke="#0066FF" stroke-width="2" />
+            <path d="M14 6L20.5 17.5H7.5L14 6Z" fill="url(#axTradeGrad)" />
+            <defs>
+              <linearGradient id="axTradeGrad" x1="7" y1="6" x2="21" y2="18" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#00F0FF" />
+                <stop offset="1" stop-color="#0066FF" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="brand-name">CRYPTO<span>MARKET</span></span>
+      </a>
+
+      <nav class="nav-tabs" aria-label="Trade Navigation">
+        <a href="index.html">OVERVIEW</a>
+        <a href="#exchange" class="active-tab">BUY / SELL</a>
+        <a href="#portfolio">WALLET</a>
+        <a href="#feedback">FEEDBACK</a>
+      </nav>
+
+      <div class="nav-actions">
+        <span class="nav-badge mono"><span class="live-square"></span> SPOT ENGINE LIVE</span>
+        <a href="index.html" class="btn-box btn-box-slate">
+          <span>&larr; BACK HOME</span>
+        </a>
+        <button class="hamburger" id="hamburger" aria-label="Toggle Menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer">
+      <a href="index.html">Overview</a>
+      <a href="#exchange">Buy / Sell Crypto</a>
+      <a href="#portfolio">Portfolio Wallet</a>
+      <a href="#feedback">3D Feedback Form</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 3D Animated Trading Header -->
+    <section class="trade-hero">
+      <video class="trade-hero-video" src="Crypto%20Wallet.mp4" autoplay muted loop playsinline aria-hidden="true"></video>
+      <canvas id="trade-bg-canvas" aria-hidden="true"></canvas>
+      <div class="container trade-hero-inner">
+        <div>
+          <div class="hero-eyebrow mono"><span class="sq-marker cyan"></span> INSTANT SPOT &amp; MULTI-ASSET EXECUTION</div>
+          <h1>Buy &amp; Sell Digital Assets in <span class="cobalt-glow">3D Real-Time</span></h1>
+          <p class="hero-desc" style="margin: 0; max-width: 620px;">
+            Switch between BTC, ETH, SOL, AVAX, and LINK with live animated charts, instant market/limit execution, and real-time portfolio settlement.
+          </p>
+        </div>
+
+        <!-- 3D Rotating Crypto Coin Prism -->
+        <div class="coin-prism-scene" aria-hidden="true">
+          <div class="coin-prism" id="coin-prism">
+            <div class="prism-face p-front mono"><img src="icons/btc.png" alt="" class="prism-coin-img" /><span>BTC</span></div>
+            <div class="prism-face p-back mono"><img src="icons/eth.png" alt="" class="prism-coin-img" /><span>ETH</span></div>
+            <div class="prism-face p-right mono"><img src="icons/sol.png" alt="" class="prism-coin-img" /><span>SOL</span></div>
+            <div class="prism-face p-left mono"><img src="icons/avax.png" alt="" class="prism-coin-img" /><span>AVAX</span></div>
+            <div class="prism-face p-top mono"><img src="icons/link.png" alt="" class="prism-coin-img" /><span>LINK</span></div>
+            <div class="prism-face p-bottom mono"><img src="icons/usdc.png" alt="" class="prism-coin-img" /><span>USDC</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Multi-Crypto Selector Strip (3D Tilt Cards) -->
+    <section class="exchange-section" id="exchange">
+      <div class="container">
+        <div class="coin-cards-grid" id="coin-cards-grid">
+          <!-- Populated by trade.js -->
+        </div>
+
+        <!-- Main Trading Grid: Live Chart + 3D Buy/Sell Order Ticket -->
+        <div class="trade-grid">
+          <!-- Left: Live Animated Chart + Order History -->
+          <div class="trade-chart-panel">
+            <div class="tcp-header">
+              <div>
+                <div class="mono tcp-pair" id="trade-pair-title">BTC / USD &bull; BITCOIN</div>
+                <div class="mono tcp-price" id="trade-pair-price">$94,412.80 <span class="positive">+4.86%</span></div>
+              </div>
+              <div class="fc-pills mono" id="trade-timeframes">
+                <button type="button" class="tf-btn active" data-tf="1M">1M</button>
+                <button type="button" class="tf-btn" data-tf="15M">15M</button>
+                <button type="button" class="tf-btn" data-tf="1H">1H</button>
+                <button type="button" class="tf-btn" data-tf="1D">1D</button>
+              </div>
+            </div>
+
+            <canvas id="trade-chart-canvas" width="720" height="310"></canvas>
+
+            <!-- Recent Executed Trades Table -->
+            <div class="trade-history-box" id="portfolio">
+              <div class="th-head mono">
+                <span>RECENT EXECUTED ORDERS</span>
+                <span class="cobalt-text" id="wallet-usd-badge">USD BALANCE: $100,000.00</span>
+              </div>
+              <div class="wallet-holdings mono" id="wallet-holdings">
+                <!-- Populated by trade.js -->
+              </div>
+              <div class="orders-table-wrap">
+                <table class="orders-table mono">
+                  <thead>
+                    <tr>
+                      <th>TIME</th>
+                      <th>PAIR</th>
+                      <th>SIDE</th>
+                      <th>AMOUNT</th>
+                      <th>PRICE</th>
+                      <th>TOTAL</th>
+                    </tr>
+                  </thead>
+                  <tbody id="orders-tbody">
+                    <!-- Populated by trade.js -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: 3D Tilted Buy / Sell Order Ticket -->
+          <div class="order-ticket-wrap">
+            <div class="order-ticket tilt-3d" id="order-ticket">
+              <div class="side-tabs mono">
+                <button type="button" class="side-tab active buy" data-side="BUY" id="tab-buy">BUY</button>
+                <button type="button" class="side-tab sell" data-side="SELL" id="tab-sell">SELL</button>
+              </div>
+
+              <div class="order-type-row mono">
+                <button type="button" class="otype-btn active" data-otype="MARKET">MARKET</button>
+                <button type="button" class="otype-btn" data-otype="LIMIT">LIMIT</button>
+              </div>
+
+              <form id="trade-form" class="trade-form">
+                <div class="tf-field">
+                  <label class="mono" for="order-price">EXECUTION PRICE (USD)</label>
+                  <input type="number" id="order-price" step="0.01" readonly class="mono" />
+                </div>
+
+                <div class="tf-field">
+                  <div class="b-label-row">
+                    <label class="mono" for="order-amount">AMOUNT (<span id="order-coin-sym">BTC</span>)</label>
+                    <span class="mono" style="font-size:0.72rem; color:#94a3b8;" id="avail-balance">Avail: $100,000.00</span>
+                  </div>
+                  <input type="number" id="order-amount" step="0.0001" min="0.0001" value="0.25" required class="mono" />
+                </div>
+
+                <div class="pct-chips mono">
+                  <button type="button" class="pct-chip" data-pct="0.25">25%</button>
+                  <button type="button" class="pct-chip" data-pct="0.50">50%</button>
+                  <button type="button" class="pct-chip" data-pct="0.75">75%</button>
+                  <button type="button" class="pct-chip" data-pct="1.00">MAX</button>
+                </div>
+
+                <div class="order-summary mono">
+                  <div><span>Est. Fee (0.05%)</span><strong id="order-fee">$11.80</strong></div>
+                  <div><span>Order Total</span><strong class="cobalt-text" id="order-total">$23,615.00</strong></div>
+                </div>
+
+                <button type="submit" class="btn-order buy mono" id="submit-order-btn">
+                  BUY BTC NOW &rarr;
+                </button>
+              </form>
+
+              <div class="order-toast mono" id="order-toast" role="status"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3D ANIMATED FEEDBACK FORM & LIVE COMMUNITY WALL -->
+    <section class="feedback-section" id="feedback">
+      <div class="container">
+        <div class="stack-header reveal">
+          <div class="hero-eyebrow mono"><span class="sq-marker"></span> TRADER EXPERIENCE</div>
+          <h2>Share Your <span class="cobalt-glow">3D Feedback</span></h2>
+          <p>Rate our execution engine, 3D animations, and trading terminal. Your review animates directly onto the live wall.</p>
+        </div>
+
+        <div class="feedback-grid">
+          <!-- 3D Tilted Feedback Form Card -->
+          <div class="feedback-card-3d tilt-3d" id="feedback-card">
+            <form id="feedback-form">
+              <div class="fb-group">
+                <label class="mono">RATE YOUR EXPERIENCE</label>
+                <div class="star-rating-3d" id="star-rating" role="radiogroup" aria-label="Star Rating">
+                  <button type="button" class="star-btn active" data-val="1" aria-label="1 Star">&#9733;</button>
+                  <button type="button" class="star-btn active" data-val="2" aria-label="2 Stars">&#9733;</button>
+                  <button type="button" class="star-btn active" data-val="3" aria-label="3 Stars">&#9733;</button>
+                  <button type="button" class="star-btn active" data-val="4" aria-label="4 Stars">&#9733;</button>
+                  <button type="button" class="star-btn active" data-val="5" aria-label="5 Stars">&#9733;</button>
+                  <span class="mono rating-label" id="rating-label">5.0 / 5.0</span>
+                </div>
+              </div>
+
+              <div class="fb-group">
+                <label class="mono">FEEDBACK CATEGORY</label>
+                <div class="fb-pills" id="fb-categories">
+                  <button type="button" class="fb-pill active" data-cat="3D Animations">3D Animations</button>
+                  <button type="button" class="fb-pill" data-cat="Buy / Sell Speed">Buy / Sell Speed</button>
+                  <button type="button" class="fb-pill" data-cat="UI/UX Design">UI/UX Design</button>
+                </div>
+              </div>
+
+              <div class="fb-row-2">
+                <div class="tf-field">
+                  <label class="mono" for="fb-name">YOUR NAME</label>
+                  <input type="text" id="fb-name" placeholder="Alex Mercer" required />
+                </div>
+                <div class="tf-field">
+                  <label class="mono" for="fb-email">EMAIL ADDRESS</label>
+                  <input type="email" id="fb-email" placeholder="alex@cryptomarket.io" required />
+                </div>
+              </div>
+
+              <div class="tf-field">
+                <label class="mono" for="fb-message">YOUR FEEDBACK</label>
+                <textarea id="fb-message" rows="3" placeholder="Tell us what you think about the 3D animations and trading flow..." required></textarea>
+              </div>
+
+              <button type="submit" class="btn-box btn-box-white full-w">
+                <span>SUBMIT 3D FEEDBACK</span>
+                <span class="btn-arrow cobalt">&rarr;</span>
+              </button>
+              <div class="fb-status mono" id="fb-status" role="status"></div>
+            </form>
+          </div>
+
+          <!-- Live Animated Feedback Wall -->
+          <div class="feedback-wall" id="feedback-wall">
+            <!-- Populated by trade.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner mono">
+      <div><strong>CRYPTOMARKET</strong> // MULTI-ASSET SPOT &amp; 3D TERMINAL</div>
+      <div class="footer-links">
+        <a href="index.html">OVERVIEW</a>
+        <a href="#exchange">BUY / SELL</a>
+        <a href="#portfolio">WALLET</a>
+        <a href="#feedback">FEEDBACK</a>
+      </div>
+      <div>&copy; 2026 CRYPTOMARKET LABS</div>
+    </div>
+  </footer>
+
+  <script src="trade.js"></script>
+</body>
+</html>

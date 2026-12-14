@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CryptoMarket — Institutional Crypto &amp; AI Trading Infrastructure</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="shortcut icon" href="favicon.svg" />
+  <link rel="apple-touch-icon" href="favicon.svg" />
+  <meta name="theme-color" content="#0066ff" />
+  <meta name="description" content="CryptoMarket — Institutional crypto trading, 3D real-time market analytics, AI strategy workspace, and zero-gas perpetuals." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Framer-style Top Scroll Progress Bar -->
+  <div class="scroll-progress-bar" id="scroll-progress-bar" aria-hidden="true"></div>
+
+  <!-- Sticky SharpLink + Framer Top Bar -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#hero" class="brand">
+        <span class="brand-mark">
+          <svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <path d="M14 2L25 8.5V19.5L14 26L3 19.5V8.5L14 2Z" stroke="#0066FF" stroke-width="2" />
+            <path d="M14 6L20.5 17.5H7.5L14 6Z" fill="url(#axGrad)" />
+            <defs>
+              <linearGradient id="axGrad" x1="7" y1="6" x2="21" y2="18" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#00F0FF" />
+                <stop offset="1" stop-color="#0066FF" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="brand-name">CRYPTO<span>MARKET</span></span>
+      </a>
+
+      <nav class="nav-tabs" aria-label="Primary Navigation">
+        <a href="#workspace">AI WORKSPACE</a>
+        <a href="#productivity">LIQUIDITY</a>
+        <a href="#motion-stack">THE STACK</a>
+        <a href="trade.html">BUY / SELL</a>
+        <a href="trade.html#feedback">FEEDBACK</a>
+      </nav>
+
+      <div class="nav-actions">
+        <span class="nav-badge mono"><span class="live-square"></span> MAINNET v4.2</span>
+        <a href="trade.html" class="btn-box btn-box-primary">
+          <span>TRADE CRYPTO</span>
+          <span class="btn-arrow">&rarr;</span>
+        </a>
+        <button class="hamburger" id="hamburger" aria-label="Toggle Menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer">
+      <a href="#workspace">AI Workspace</a>
+      <a href="#productivity">Liquidity</a>
+      <a href="#motion-stack">The Stack</a>
+      <a href="trade.html">Buy / Sell Crypto</a>
+      <a href="trade.html#feedback">3D Feedback</a>
+      <a href="trade.html" class="btn-box btn-box-primary"><span>TRADE CRYPTO</span><span class="btn-arrow">&rarr;</span></a>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO: SharpLink 3D Crypto Octahedron Video Canvas + Athrex Screen-Blend Video + Telemetry -->
+    <section class="hero" id="hero">
+      <video class="hero-blend-video" src="Crypto%20Investment.mp4" autoplay muted loop playsinline aria-hidden="true"></video>
+      <canvas id="hero-video-canvas" aria-hidden="true"></canvas>
+      <div class="hero-vignette" aria-hidden="true"></div>
+
+      <div class="container hero-layout">
+        <!-- Dotted Telemetry Callout Left -->
+        <div class="telemetry-callout left mono">
+          <span class="sq-marker"></span>
+          <div>
+            <small>GLOBAL SETTLEMENT</small>
+            <strong id="tele-block">BLOCK #21,492,804</strong>
+          </div>
+        </div>
+
+        <!-- Dotted Telemetry Callout Right -->
+        <div class="telemetry-callout right mono">
+          <span class="sq-marker cyan"></span>
+          <div>
+            <small>ENGINE LATENCY</small>
+            <strong id="tele-latency">0.02 ms / 250K TPS</strong>
+          </div>
+        </div>
+
+        <div class="hero-center">
+          <div class="hero-eyebrow mono">
+            <span class="sq-marker"></span>
+            INSTITUTIONAL DIGITAL ASSET INFRASTRUCTURE
+          </div>
+          <h1 class="hero-title">
+            Crypto Trading <br />with an <span class="cobalt-glow">Edge</span>
+          </h1>
+          <p class="hero-desc">
+            CryptoMarket fuses sub-millisecond Layer-2 execution, autonomous AI strategy agents,
+            and cryptographic proof-of-reserves into one institutional trading engine.
+          </p>
+
+          <div class="diamond-divider" aria-hidden="true"><span></span><i></i><span></span></div>
+
+          <div class="hero-cta-stack">
+            <a href="#workspace" class="btn-box btn-box-white">
+              <span>EXPLORE AI WORKSPACE</span>
+              <span class="btn-arrow cobalt">&rarr;</span>
+            </a>
+            <a href="#motion-stack" class="btn-box btn-box-slate">
+              <span>WATCH MOTION ARCHITECTURE</span>
+              <span class="btn-arrow">&triangleright;</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Bottom Hero Bar: Nasdaq/Audit Badge + Live Ticker + News Card (SharpLink style) -->
+        <div class="hero-bottom-bar">
+          <div class="listed-badge mono">
+            <small>AUDITED BY</small>
+            <strong>TRAIL OF BITS &bull; SOC2</strong>
+          </div>
+
+          <div class="hero-live-ticker mono" id="hero-live-ticker">
+            <!-- Populated by JS -->
+          </div>
+
+          <a href="#motion-stack" class="company-news-card">
+            <div class="news-tag mono"><span class="sq-marker"></span> LIVE PROTOCOL</div>
+            <div class="news-title">CryptoMarket v4.2 Zero-Gas Perpetuals Crosses $48.2B Volume &rarr;</div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FRAMER AI INSPIRED SECTION: Interactive AI Trading Canvas & Partner Logos -->
+    <section class="framer-section" id="workspace">
+      <div class="container">
+        <div class="logo-strip reveal">
+          <span class="logo-strip-label mono">TRUSTED BY QUANT FUNDS &amp; PROTOCOLS</span>
+          <div class="logo-grid mono">
+            <span>PARADIGM</span>
+            <span>WINTERMUTE</span>
+            <span>CHAINLINK</span>
+            <span>ARBITRUM</span>
+            <span>FIREBLOCKS</span>
+            <span>JUMP CRYPTO</span>
+          </div>
+        </div>
+
+        <div class="framer-head reveal">
+          <h2>CryptoMarket AI trades and <br />hedges <span class="muted-text">with you</span></h2>
+          <p>Click an AI command below to watch the live canvas simulate strategy backtesting, orderbook routing, and risk execution in real time.</p>
+        </div>
+
+        <!-- Framer-style Embedded App Workspace -->
+        <div class="framer-canvas-shell reveal">
+          <div class="fc-topbar">
+            <div class="fc-dots"><span></span><span></span><span></span></div>
+            <div class="fc-breadcrumb mono">cryptomarket.io / workspace / <strong>btc-perp-alpha.cm</strong></div>
+            <div class="fc-status mono"><span class="live-square"></span> AGENT READY</div>
+          </div>
+
+          <div class="fc-body">
+            <!-- Left Tree -->
+            <aside class="fc-sidebar-left mono">
+              <div class="fc-side-title">STRATEGIES</div>
+              <button class="fc-node active" data-prompt="grid">01_BTC_Grid_Alpha</button>
+              <button class="fc-node" data-prompt="hedge">02_ETH_Delta_Hedge</button>
+              <button class="fc-node" data-prompt="momentum">03_SOL_Momentum_v3</button>
+              <div class="fc-side-title" style="margin-top: 18px;">RISK GUARD</div>
+              <div class="fc-metric-row"><span>Max DD</span><strong>1.8%</strong></div>
+              <div class="fc-metric-row"><span>Sharpe</span><strong class="positive">3.42</strong></div>
+              <div class="fc-metric-row"><span>Slippage</span><strong>0.01%</strong></div>
+            </aside>
+
+            <!-- Center Live Animated Canvas -->
+            <div class="fc-stage">
+              <div class="fc-stage-header">
+                <div>
+                  <span class="mono fc-pair" id="fc-pair-label">BTC / USD PERP</span>
+                  <div class="fc-price mono" id="fc-price-label">$94,412.80 <span class="positive">+4.86%</span></div>
+                </div>
+                <div class="fc-pills mono">
+                  <span class="active">15M</span><span>1H</span><span>4H</span><span>1D</span>
+                </div>
+              </div>
+              <canvas id="workspace-chart-canvas" width="640" height="270"></canvas>
+              <div class="fc-floating-toolbar mono">
+                <span>⚡ Auto-Route</span>
+                <span>🛡️ Stop-Loss: $91,800</span>
+                <span>📊 Depth: $42.5M</span>
+              </div>
+            </div>
+
+            <!-- Right AI Agent Prompt Panel -->
+            <aside class="fc-sidebar-right">
+              <div class="fc-side-title mono">CRYPTOMARKET AI AGENT</div>
+              <div class="ai-chat-log" id="ai-chat-log">
+                <div class="ai-msg user">Run BTC/USD dynamic grid with 0.02ms execution &amp; auto-hedge.</div>
+                <div class="ai-msg bot">
+                  <span class="mono tag-exec">EXECUTED</span>
+                  Deployed 12 liquidity bands ($92.5k–$96.2k). Projected APY: <strong>24.8%</strong>.
+                </div>
+              </div>
+            <div class="ai-prompt-chips">
+                <button type="button" class="prompt-chip" data-prompt="grid">⚡ BTC Grid</button>
+                <button type="button" class="prompt-chip" data-prompt="hedge">🛡️ ETH Hedge</button>
+                <button type="button" class="prompt-chip" data-prompt="momentum">🚀 SOL Breakout</button>
+              </div>
+            </aside>
+          </div>
+        </div>
+
+        <!-- Framer AI Draggable Comparison Slider (Raw Orderbook vs AI Execution) -->
+        <div class="framer-compare-wrap reveal">
+          <div class="fc-compare-head">
+            <span class="mono cobalt-text">EXECUTION COMPARISON // DRAG SLIDER</span>
+            <h3>Legacy Manual Routing vs. CryptoMarket AI Engine</h3>
+          </div>
+          <div class="compare-slider" id="compare-slider">
+            <div class="compare-layer compare-after">
+              <div class="compare-badge mono positive">CRYPTOMARKET AI &bull; 0.02ms &bull; +0.42% ALPHA</div>
+              <div class="compare-metrics mono">
+                <div><span>Slippage</span><strong class="positive">0.01%</strong></div>
+                <div><span>Fill Rate</span><strong class="positive">99.98%</strong></div>
+                <div><span>Gas Cost</span><strong class="positive">$0.00</strong></div>
+              </div>
+            </div>
+            <div class="compare-layer compare-before" id="compare-before">
+              <div class="compare-badge mono negative">LEGACY DEX &bull; 420ms &bull; HIGH SLIPPAGE</div>
+              <div class="compare-metrics mono">
+                <div><span>Slippage</span><strong class="negative">1.85%</strong></div>
+                <div><span>Fill Rate</span><strong class="negative">84.20%</strong></div>
+                <div><span>Gas Cost</span><strong class="negative">$18.40</strong></div>
+              </div>
+            </div>
+            <div class="compare-handle" id="compare-handle" role="slider" aria-label="Comparison Slider" aria-valuemin="10" aria-valuemax="90" aria-valuenow="50" tabindex="0">
+              <div class="handle-knob">&harr;</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHARPLINK INSPIRED LIGHT SECTION: Pioneering Productivity & Scroll TextReveal -->
+    <section class="light-section" id="productivity">
+      <div class="container">
+        <div class="light-eyebrow mono"><span class="sq-marker"></span> 01 // INSTITUTIONAL PRODUCTIVITY</div>
+        <h2 class="text-reveal-heading" id="text-reveal-1">
+          Engineered to compound digital asset liquidity with verifiable on-chain precision and zero-trust custody.
+        </h2>
+
+        <div class="productivity-grid">
+          <!-- Central Dark Blue Telemetry Card (SharpLink style) -->
+          <div class="telemetry-card reveal">
+            <div class="tc-header">
+              <div>
+                <div class="tc-label mono">TOTAL PROTOCOL LIQUIDITY &amp; REWARDS</div>
+                <div class="tc-value mono">$4,820,940,120</div>
+              </div>
+              <span class="tc-delta mono">+18.4% QoQ</span>
+            </div>
+            <canvas id="liquidity-chart-canvas" width="520" height="190"></canvas>
+            <div class="tc-footer mono">
+              <span>STAKING YIELD: <strong>14.2% APY</strong></span>
+              <span>PROOF OF RESERVES: <strong>102.4% BACKED</strong></span>
+            </div>
+          </div>
+
+          <!-- Numbered 01-03 Wireframe Cards -->
+          <div class="numbered-cards">
+            <article class="num-card reveal">
+              <div class="num-tag mono">01</div>
+              <h3>Sub-Millisecond Matching</h3>
+              <p>Deterministic Rust orderbook processes 250,000+ orders/sec with atomic zero-knowledge settlement.</p>
+            </article>
+            <article class="num-card reveal" data-delay="100">
+              <div class="num-tag mono">02</div>
+              <h3>Unified Cross-Margin</h3>
+              <p>Deploy BTC, ETH, SOL, or USDC as single-pool collateral across spot, perpetuals, and yield vaults.</p>
+            </article>
+            <article class="num-card reveal" data-delay="200">
+              <div class="num-tag mono">03</div>
+              <h3>Continuous Merkle Audits</h3>
+              <p>Every vault balance is cryptographically attested every 60 seconds with hardware MPC custody.</p>
+            </article>
+          </div>
+        </div>
+
+        <!-- Animated Stats Counter Strip -->
+        <div class="stats-counter-strip reveal">
+          <div class="sc-item">
+            <div class="sc-val mono" data-count="48.2" data-prefix="$" data-suffix="B+">$0B+</div>
+            <div class="sc-lbl mono">CUMULATIVE VOLUME</div>
+          </div>
+          <div class="sc-item">
+            <div class="sc-val mono" data-count="250" data-prefix="" data-suffix="K+">0K+</div>
+            <div class="sc-lbl mono">ORDERS PER SECOND</div>
+          </div>
+          <div class="sc-item">
+            <div class="sc-val mono" data-count="185" data-prefix="" data-suffix="+">0+</div>
+            <div class="sc-lbl mono">PERPETUAL MARKETS</div>
+          </div>
+          <div class="sc-item">
+            <div class="sc-val mono" data-count="99.99" data-prefix="" data-suffix="%">0%</div>
+            <div class="sc-lbl mono">ENGINE UPTIME SLA</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FRAMER AI BENTO GRID: Skills, Agents, Triggers, Live Orderbook -->
+    <section class="bento-section">
+      <div class="container">
+        <div class="stack-header reveal">
+          <div class="hero-eyebrow mono"><span class="sq-marker"></span> AUTONOMOUS INFRASTRUCTURE</div>
+          <h2>Built for Speed, Automation &amp; <span class="cobalt-glow">Scale</span></h2>
+          <p>Hover across any module to inspect live telemetry, automated triggers, and real-time orderbook depth.</p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card spotlight-card reveal">
+            <div class="bento-tag mono">01 // AI AGENTS</div>
+            <h3>Autonomous Execution</h3>
+            <p>Deploy delta-neutral, grid, and TWAP agents directly on-chain with deterministic risk limits.</p>
+            <div class="bento-pulse-bar"><span style="width:86%"></span></div>
+          </article>
+
+          <article class="bento-card spotlight-card reveal" data-delay="80">
+            <div class="bento-tag mono">02 // TRIGGERS</div>
+            <h3>Sub-Second Webhooks</h3>
+            <p>React to funding rate flips, liquidation cascades, and whale inflows in under 10 milliseconds.</p>
+            <div class="bento-pulse-bar"><span style="width:94%"></span></div>
+          </article>
+
+          <article class="bento-card spotlight-card reveal" data-delay="160">
+            <div class="bento-tag mono">03 // LIVE ORDERBOOK</div>
+            <h3>Real-Time Depth Stream</h3>
+            <div class="mini-orderbook mono" id="mini-orderbook">
+              <!-- Populated & animated by JS -->
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CRYPTO ANIMATION VIDEO REEL + SHARPLINK "THE STACK" SECTION -->
+    <section class="motion-stack-section" id="motion-stack">
+      <div class="container">
+        <div class="stack-header reveal">
+          <div class="hero-eyebrow mono"><span class="sq-marker cyan"></span> 02 // CRYPTO MOTION ARCHITECTURE</div>
+          <h2>The Stack for Scaling <span class="cobalt-glow">Digital Capital</span></h2>
+          <p>Interactive 60fps crypto motion-video simulations demonstrating how CryptoMarket routes, settles, and protects capital.</p>
+        </div>
+
+        <div class="stack-grid">
+          <!-- Left: Interactive Video-Style 3D Crypto Motion Canvas + Real MP4 Reels -->
+          <div class="video-player-frame reveal">
+            <div class="vp-topbar mono">
+              <span id="vp-scene-badge">REEL 01 // CRYPTO INVESTMENT</span>
+              <button type="button" class="vp-play-btn" id="vp-play-btn">PAUSE ❚❚</button>
+            </div>
+            <div class="vp-media-wrap">
+              <video id="crypto-mp4-player" src="Crypto%20Investment.mp4" autoplay muted loop playsinline></video>
+              <canvas id="crypto-video-canvas" width="560" height="420" style="display:none;"></canvas>
+            </div>
+            <div class="vp-timeline">
+              <div class="vp-progress" id="vp-progress"></div>
+            </div>
+            <div class="vp-controls vp-controls-4 mono">
+              <button type="button" class="vp-scene-btn active" data-mode="video" data-src="Crypto%20Investment.mp4" data-label="REEL 01 // CRYPTO INVESTMENT">01. Investment</button>
+              <button type="button" class="vp-scene-btn" data-mode="video" data-src="Crypto%20Wallet.mp4" data-label="REEL 02 // CRYPTO WALLET">02. Wallet</button>
+              <button type="button" class="vp-scene-btn" data-mode="canvas" data-scene="0" data-label="SCENE 03 // ZK-ROLLUP CORE">03. ZK Core</button>
+              <button type="button" class="vp-scene-btn" data-mode="canvas" data-scene="2" data-label="SCENE 04 // QUANTUM DEPTH">04. Depth</button>
+            </div>
+          </div>
+
+          <!-- Right: Interactive Proposition Rows (SharpLink style) -->
+          <div class="stack-rows" id="stack-rows">
+            <div class="stack-row active" data-scene="0">
+              <div class="sr-num mono">01</div>
+              <div class="sr-body">
+                <h3>Zero-Knowledge Settlement Core</h3>
+                <p>Batch thousands of off-chain perpetual trades into a single cryptographic validity proof verified on Layer-1.</p>
+              </div>
+              <span class="sr-arrow mono">&rarr;</span>
+            </div>
+            <div class="stack-row" data-scene="1">
+              <div class="sr-num mono">02</div>
+              <div class="sr-body">
+                <h3>Cross-Chain Liquidity Mesh</h3>
+                <p>Real-time orbital routing aggregates depth across Ethereum, Arbitrum, and Solana with zero bridge risk.</p>
+              </div>
+              <span class="sr-arrow mono">&rarr;</span>
+            </div>
+            <div class="stack-row" data-scene="2">
+              <div class="sr-num mono">03</div>
+              <div class="sr-body">
+                <h3>Quantum Orderbook Depth</h3>
+                <p>Institutional market-maker liquidity bands dynamically tighten spreads during high-volatility breakouts.</p>
+              </div>
+              <span class="sr-arrow mono">&rarr;</span>
+            </div>
+            <div class="stack-row" data-scene="0">
+              <div class="sr-num mono">04</div>
+              <div class="sr-body">
+                <h3>Hardware MPC Custody</h3>
+                <p>Threshold signature schemes eliminate single points of failure with $250M+ dedicated insurance coverage.</p>
+              </div>
+              <span class="sr-arrow mono">&rarr;</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE PORTFOLIO & YIELD BUILDER (High-interactivity benchmark) -->
+    <section class="builder-section" id="builder">
+      <div class="container">
+        <div class="framer-head reveal">
+          <div class="light-eyebrow mono" style="justify-content:center;"><span class="sq-marker"></span> 03 // INTERACTIVE SIMULATOR</div>
+          <h2>Build Your Institutional Strategy</h2>
+          <p>Select your collateral asset, execution mode, and lockup horizon to simulate real-time yield and fee rebates.</p>
+        </div>
+
+        <div class="builder-shell reveal">
+          <div class="builder-controls">
+            <div class="b-group">
+              <label class="mono">1. COLLATERAL ASSET</label>
+              <div class="b-pills" id="b-assets">
+                <button type="button" class="b-pill active" data-asset="USDC" data-apy="14.2"><img src="icons/usdc.png" alt="USDC" class="pill-coin-img" />USDC <span>14.2%</span></button>
+                <button type="button" class="b-pill" data-asset="ETH" data-apy="8.9"><img src="icons/eth.png" alt="ETH" class="pill-coin-img" />ETH <span>8.9%</span></button>
+                <button type="button" class="b-pill" data-asset="SOL" data-apy="11.6"><img src="icons/sol.png" alt="SOL" class="pill-coin-img" />SOL <span>11.6%</span></button>
+                <button type="button" class="b-pill" data-asset="BTC" data-apy="6.2"><img src="icons/btc.png" alt="BTC" class="pill-coin-img" />BTC <span>6.2%</span></button>
+              </div>
+            </div>
+
+            <div class="b-group">
+              <div class="b-label-row">
+                <label class="mono" for="b-amount">2. CAPITAL ALLOCATION</label>
+                <span class="mono cobalt-text" id="b-amount-val">$50,000</span>
+              </div>
+              <input type="range" id="b-amount" min="5000" max="500000" step="5000" value="50000" />
+            </div>
+
+            <div class="b-group">
+              <label class="mono">3. EXECUTION HORIZON</label>
+              <div class="b-pills" id="b-horizons">
+                <button type="button" class="b-pill" data-days="30" data-mult="1.0">30D (1.0x)</button>
+                <button type="button" class="b-pill active" data-days="90" data-mult="1.25">90D (1.25x)</button>
+                <button type="button" class="b-pill" data-days="180" data-mult="1.5">180D (1.5x)</button>
+                <button type="button" class="b-pill" data-days="365" data-mult="1.8">365D (1.8x)</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="builder-output">
+            <div class="bo-top mono">ESTIMATED STRATEGY RETURN</div>
+            <div class="bo-profit mono" id="b-profit">+$2,188.36</div>
+            <div class="bo-sub">Projected net yield over <strong id="b-days-txt">90 days</strong></div>
+
+            <div class="bo-rows mono">
+              <div><span>Effective APY</span><strong class="positive" id="b-eff-apy">17.75%</strong></div>
+              <div><span>Total Portfolio Value</span><strong id="b-total">$52,188.36</strong></div>
+              <div><span>Maker Fee Rebate</span><strong class="cobalt-text">-0.015%</strong></div>
+            </div>
+
+            <a href="#access" class="btn-box btn-box-white full-w">
+              <span>REQUEST VIP API ACCESS</span>
+              <span class="btn-arrow cobalt">&rarr;</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ATHREX INSPIRED ISOMETRIC ROADMAP ("OUR JOURNEY") -->
+    <section class="roadmap-section" id="roadmap">
+      <div class="container">
+        <div class="stack-header reveal">
+          <div class="hero-eyebrow mono"><span class="sq-marker cyan"></span> 04 // OUR JOURNEY</div>
+          <h2>Protocol <span class="cobalt-glow">Roadmap</span></h2>
+          <p>Stepped institutional milestones powering the next generation of decentralized market infrastructure.</p>
+        </div>
+
+        <div class="roadmap-track">
+          <article class="roadmap-node reveal">
+            <div class="rn-cube mono">Q1 2026</div>
+            <h3>Genesis Matching Engine</h3>
+            <p>Sub-millisecond Rust orderbook &amp; 3D interactive market terminal launch.</p>
+          </article>
+          <article class="roadmap-node reveal" data-delay="90">
+            <div class="rn-cube mono">Q2 2026</div>
+            <h3>Zero-Gas Perpetuals</h3>
+            <p>Layer-2 ZK-rollup settlement with maker fee rebates and instant cross-margin.</p>
+          </article>
+          <article class="roadmap-node reveal" data-delay="180">
+            <div class="rn-cube mono">Q3 2026</div>
+            <h3>CryptoMarket AI Agents</h3>
+            <p>Autonomous delta-neutral hedging, grid bots, and sub-second webhook triggers.</p>
+          </article>
+          <article class="roadmap-node reveal" data-delay="270">
+            <div class="rn-cube mono">Q4 2026</div>
+            <h3>Global Liquidity Mesh</h3>
+            <p>Cross-chain institutional custody and unified multi-asset spot &amp; derivatives.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- NUMBERED 01-05 FAQ (SharpLink style) -->
+    <section class="faq-section" id="faq">
+      <div class="container faq-wrap">
+        <div class="light-eyebrow mono"><span class="sq-marker"></span> 04 // PROTOCOL FAQ</div>
+        <h2 class="faq-title">Frequently Asked Questions</h2>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">
+              <span class="faq-num mono">01</span>
+              <span class="faq-q-text">How does CryptoMarket achieve 0.02ms order execution?</span>
+              <span class="faq-plus mono">+</span>
+            </button>
+            <div class="faq-a">
+              <p>Our deterministic Rust matching engine runs in-memory with co-located sequencer nodes, batching cryptographic ZK-proofs to Layer-1 without blocking order placement.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">
+              <span class="faq-num mono">02</span>
+              <span class="faq-q-text">How are institutional funds secured?</span>
+              <span class="faq-plus mono">+</span>
+            </button>
+            <div class="faq-a">
+              <p>All collateral is held in hardware-enforced MPC vaults with real-time Merkle tree Proof of Reserves audited every 60 seconds and backed by a $250M SAFU treasury.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">
+              <span class="faq-num mono">03</span>
+              <span class="faq-q-text">Can I connect automated trading bots or AI agents?</span>
+              <span class="faq-plus mono">+</span>
+            </button>
+            <div class="faq-a">
+              <p>Yes. CryptoMarket provides native WebSocket streams, FIX 4.4 endpoints, and our CryptoMarket AI Agent SDK for automated grid, delta-neutral, and momentum strategies.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">
+              <span class="faq-num mono">04</span>
+              <span class="faq-q-text">Are there gas fees for limit orders or cancellations?</span>
+              <span class="faq-plus mono">+</span>
+            </button>
+            <div class="faq-a">
+              <p>Zero gas fees. Placing, modifying, and canceling orders is completely gas-free, and makers earn up to 0.015% rebates on filled volume.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIP ACCESS FOOTER CTA -->
+    <section class="access-section" id="access">
+      <div class="container">
+        <div class="access-box reveal">
+          <div class="hero-eyebrow mono"><span class="sq-marker cyan"></span> INSTITUTIONAL ONBOARDING</div>
+          <h2>The Opportunity of a Generation</h2>
+          <p>Request early API credentials, institutional liquidity tiers, and priority onboarding.</p>
+          <form class="access-form" id="access-form">
+            <input type="email" id="access-email" placeholder="institution@fund.com" required />
+            <button type="submit" class="btn-box btn-box-white">
+              <span>REQUEST ACCESS</span>
+              <span class="btn-arrow cobalt">&rarr;</span>
+            </button>
+          </form>
+          <p class="access-feedback mono" id="access-feedback" role="status"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner mono">
+      <div><strong>CRYPTOMARKET</strong> // DIGITAL ASSET INFRASTRUCTURE</div>
+      <div class="footer-links">
+        <a href="#workspace">WORKSPACE</a>
+        <a href="#productivity">LIQUIDITY</a>
+        <a href="#motion-stack">THE STACK</a>
+        <a href="trade.html">BUY / SELL</a>
+      </div>
+      <div>&copy; 2026 CRYPTOMARKET LABS</div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
